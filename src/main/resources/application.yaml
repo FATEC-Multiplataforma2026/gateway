@@ -24,6 +24,17 @@ spring:
           uri: lb://api-kleber
           predicates:
             - Path=/kleber/teste/**
+          filters:
+            - name: Retry
+              args:
+                retries: 3
+                statuses: BAD_GATEWAY, SERVICE_UNAVAILABLE, NOT_FOUND
+                methods: GET, POST
+                backoff:
+                  firstBackoff: 10ms
+                  maxBackoff: 50ms
+                  factor: 2
+                  basedOnPreviousValue: true
 
 logging:
   level:

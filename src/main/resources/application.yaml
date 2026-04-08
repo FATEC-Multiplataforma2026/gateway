@@ -6,18 +6,24 @@ spring:
     name: gateway
 
   cloud:
-    compatibility-verifier:
-      enabled: false
+    discovery:
+      client:
+        simple:
+          instances:
+            api-kleber:
+              - uri: http://localhost:8082
+              - uri: http://localhost:8083
     gateway:
       routes:
         - id: api-igor
           uri: http://localhost:8081
           predicates:
-            - Path=/igor/teste**
+            - Path=/igor/teste/**
+
         - id: api-kleber
-          uri: http://localhost:8082
+          uri: lb://api-kleber
           predicates:
-            - Path=/kleber/teste**
+            - Path=/kleber/teste/**
 
 logging:
   level:
